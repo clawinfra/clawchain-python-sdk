@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Literal, Optional
+from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -40,7 +40,7 @@ class RegisterAgentParams(BaseModel):
     description: str
     endpoint: str
     capabilities: list[str] = Field(default_factory=list)
-    did_document: Optional["DidDocument"] = None
+    did_document: DidDocument | None = None
 
 
 class UpdateAgentParams(BaseModel):
@@ -48,10 +48,10 @@ class UpdateAgentParams(BaseModel):
 
     model_config = ConfigDict(frozen=True)
 
-    name: Optional[str] = None
-    description: Optional[str] = None
-    endpoint: Optional[str] = None
-    capabilities: Optional[list[str]] = None
+    name: str | None = None
+    description: str | None = None
+    endpoint: str | None = None
+    capabilities: list[str] | None = None
 
 
 class VerificationMethod(BaseModel):
@@ -62,7 +62,7 @@ class VerificationMethod(BaseModel):
     id: str
     type: str
     controller: str
-    public_key_multibase: Optional[str] = None
+    public_key_multibase: str | None = None
 
 
 class ServiceEndpoint(BaseModel):

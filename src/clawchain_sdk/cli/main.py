@@ -4,8 +4,6 @@ from __future__ import annotations
 
 import asyncio
 import json
-import sys
-from typing import Optional
 
 import typer
 from rich.console import Console
@@ -113,9 +111,7 @@ def agent_get(
 
 @app.command()
 def agent_list(
-    owner: Optional[str] = typer.Option(
-        None, "--owner", "-o", help="Filter by owner SS58 address"
-    ),
+    owner: str | None = typer.Option(None, "--owner", "-o", help="Filter by owner SS58 address"),
     limit: int = typer.Option(20, "--limit", "-l"),
     offset: int = typer.Option(0, "--offset"),
     endpoint: str = typer.Option(DEFAULT_ENDPOINT, "--endpoint", "-e"),
@@ -347,9 +343,7 @@ def leaderboard(
         try:
             rankings = await client.reputation.get_leaderboard(limit)
             if json_output:
-                typer.echo(
-                    json.dumps([r.model_dump() for r in rankings], indent=2)
-                )
+                typer.echo(json.dumps([r.model_dump() for r in rankings], indent=2))
             else:
                 table = Table(title=f"Reputation Leaderboard (Top {limit})")
                 table.add_column("Rank")

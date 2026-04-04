@@ -2,7 +2,8 @@
 
 from __future__ import annotations
 
-from typing import Callable, Literal, Optional
+from collections.abc import Callable
+from typing import Literal
 
 from pydantic import BaseModel, ConfigDict
 
@@ -55,5 +56,5 @@ class HistoricalEventFilter(EventFilter):
     """Filter for fetching historical events."""
 
     from_block: int
-    to_block: Optional[int] = None
-    limit: Optional[int] = None
+    to_block: int | None = None
+    limit: int | None = None

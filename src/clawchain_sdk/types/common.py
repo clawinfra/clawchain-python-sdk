@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Generic, Optional, TypeVar
+from typing import Generic, TypeVar
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -16,7 +16,7 @@ class PaginationOpts(BaseModel):
 
     limit: int = Field(default=20, ge=1, le=100)
     offset: int = Field(default=0, ge=0)
-    cursor: Optional[str] = None
+    cursor: str | None = None
 
 
 class PagedResult(BaseModel, Generic[T]):
@@ -27,7 +27,7 @@ class PagedResult(BaseModel, Generic[T]):
     items: list[T]
     total: int
     has_more: bool
-    next_cursor: Optional[str] = None
+    next_cursor: str | None = None
 
 
 class ChainEvent(BaseModel):
@@ -37,7 +37,7 @@ class ChainEvent(BaseModel):
 
     block_number: int
     block_hash: str
-    extrinsic_index: Optional[int] = None
+    extrinsic_index: int | None = None
     pallet: str
     method: str
     data: dict[str, object]
@@ -54,7 +54,7 @@ class TxResult(BaseModel, Generic[T]):
     block_number: int
     extrinsic_index: int
     success: bool
-    data: Optional[T] = None
+    data: T | None = None
     events: list[ChainEvent]
     fee: int  # Python int is arbitrary precision
 

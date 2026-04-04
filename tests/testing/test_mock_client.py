@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-import pytest
-
 from clawchain_sdk.testing import (
     MOCK_AGENT_ID,
     MOCK_OWNER_ADDRESS,

@@ -26,9 +26,7 @@ def decode_agent_info(agent_id: str, raw: dict | object) -> AgentInfo:
         status=data.get("status", "Active"),
         registered_at=int(data.get("registeredAt", data.get("registered_at", 0))),
         updated_at=int(data.get("updatedAt", data.get("updated_at", 0))),
-        reputation_score=int(
-            data.get("reputationScore", data.get("reputation_score", 0))
-        ),
+        reputation_score=int(data.get("reputationScore", data.get("reputation_score", 0))),
     )
 
 
@@ -38,18 +36,10 @@ def decode_reputation_info(account_id: str, raw: dict | object) -> ReputationInf
     return ReputationInfo(
         account_id=account_id,
         score=int(data.get("score", 0)),
-        positive_count=int(
-            data.get("positiveCount", data.get("positive_count", 0))
-        ),
-        negative_count=int(
-            data.get("negativeCount", data.get("negative_count", 0))
-        ),
-        total_interactions=int(
-            data.get("totalInteractions", data.get("total_interactions", 0))
-        ),
-        last_updated_block=int(
-            data.get("lastUpdatedBlock", data.get("last_updated_block", 0))
-        ),
+        positive_count=int(data.get("positiveCount", data.get("positive_count", 0))),
+        negative_count=int(data.get("negativeCount", data.get("negative_count", 0))),
+        total_interactions=int(data.get("totalInteractions", data.get("total_interactions", 0))),
+        last_updated_block=int(data.get("lastUpdatedBlock", data.get("last_updated_block", 0))),
     )
 
 
@@ -74,9 +64,7 @@ def decode_token_balance(raw: dict | object) -> TokenBalance:
 
     free = int(inner.get("free", 0))
     reserved = int(inner.get("reserved", 0))
-    frozen = int(
-        inner.get("frozen", inner.get("miscFrozen", inner.get("misc_frozen", 0)))
-    )
+    frozen = int(inner.get("frozen", inner.get("miscFrozen", inner.get("misc_frozen", 0))))
 
     return TokenBalance(
         free=free,

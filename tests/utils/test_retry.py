@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import asyncio
 from unittest.mock import AsyncMock, patch
 
 import pytest
@@ -53,9 +52,7 @@ class TestRetry:
             return "success"
 
         with patch("asyncio.sleep", new_callable=AsyncMock):
-            result = await retry(
-                operation, RetryOptions(max_attempts=3, base_delay_ms=10)
-            )
+            result = await retry(operation, RetryOptions(max_attempts=3, base_delay_ms=10))
         assert result == "success"
         assert call_count == 3
 
@@ -67,9 +64,11 @@ class TestRetry:
             call_count += 1
             raise ValueError(f"error attempt {call_count}")
 
-        with patch("asyncio.sleep", new_callable=AsyncMock):
-            with pytest.raises(ValueError, match="error attempt 3"):
-                await retry(operation, RetryOptions(max_attempts=3, base_delay_ms=10))
+        with (
+            patch("asyncio.sleep", new_callable=AsyncMock),
+            pytest.raises(ValueError, match="error attempt 3"),
+        ):
+            await retry(operation, RetryOptions(max_attempts=3, base_delay_ms=10))
 
         assert call_count == 3
 
@@ -104,24 +103,21 @@ class TestRetry:
         async def operation() -> str:
             raise ValueError("error")
 
-        with patch("asyncio.sleep", side_effect=fake_sleep):
-            with pytest.raises(ValueError):
-                await retry(
-                    operation,
-                    RetryOptions(
-                        max_attempts=5,
-                        base_delay_ms=10_000,
-                        max_delay_ms=5_000,
-                    ),
-                )
+        with patch("asyncio.sleep", side_effect=fake_sleep), pytest.raises(ValueError):
+            await retry(
+                operation,
+                RetryOptions(
+                    max_attempts=5,
+                    base_delay_ms=10_000,
+                    max_delay_ms=5_000,
+                ),
+            )
 
         # All delays should be capped at max_delay_ms / 1000 = 5.0s
         for delay in sleep_calls:
             assert delay <= 5.0
 
     async def test_timeout_raises_clawchain_timeout(self) -> None:
-        import time
-
         calls = 0
 
         async def slow_operation() -> str:
@@ -139,13 +135,15 @@ class TestRetry:
             start_time += 100  # Each call advances by 100s
             return val
 
-        with patch("clawchain_sdk.utils.retry.time.monotonic", side_effect=fake_monotonic):
-            with patch("asyncio.sleep", new_callable=AsyncMock):
-                with pytest.raises(ClawTimeoutError):
-                    await retry(
-                        slow_operation,
-                        RetryOptions(max_attempts=5, timeout_ms=1_000),
-                    )
+        with (
+            patch("clawchain_sdk.utils.retry.time.monotonic", side_effect=fake_monotonic),
+            patch("asyncio.sleep", new_callable=AsyncMock),
+            pytest.raises(ClawTimeoutError),
+        ):
+            await retry(
+                slow_operation,
+                RetryOptions(max_attempts=5, timeout_ms=1_000),
+            )
 
     async def test_uses_default_options_when_none(self) -> None:
         call_count = 0

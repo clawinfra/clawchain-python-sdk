@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import json
-from unittest.mock import AsyncMock, MagicMock, patch
+from unittest.mock import patch
 
 import pytest
 from typer.testing import CliRunner
@@ -12,13 +12,9 @@ from clawchain_sdk.cli.main import app
 from clawchain_sdk.testing import (
     MOCK_AGENT_ID,
     MOCK_OWNER_ADDRESS,
-    mock_agent,
     mock_agent_list,
 )
 from clawchain_sdk.testing.mock_client import MockClawChainClient, create_mock_client
-from clawchain_sdk.types.common import HealthStatus
-from clawchain_sdk.types.quota import QuotaInfo
-from clawchain_sdk.types.reputation import ReputationInfo
 from clawchain_sdk.types.token import TokenBalance
 
 runner = CliRunner()

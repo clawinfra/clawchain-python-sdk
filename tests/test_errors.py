@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-import pytest
-
 from clawchain_sdk.errors import (
     AgentNotFoundError,
     ChainMismatchError,

@@ -2,9 +2,7 @@
 
 from __future__ import annotations
 
-import pytest
-
-from clawchain_sdk.testing import MOCK_OWNER_ADDRESS, create_mock_client, mock_agent_list
+from clawchain_sdk.testing import create_mock_client, mock_agent_list
 from clawchain_sdk.testing.mock_client import MockClawChainClient
 from clawchain_sdk.types.common import HealthStatus
 
@@ -24,9 +22,7 @@ class TestMockClientHealth:
     async def test_is_connected_true(self, mock_client: MockClawChainClient) -> None:
         assert mock_client.is_connected() is True
 
-    async def test_disconnect_marks_disconnected(
-        self, mock_client: MockClawChainClient
-    ) -> None:
+    async def test_disconnect_marks_disconnected(self, mock_client: MockClawChainClient) -> None:
         await mock_client.disconnect()
         assert mock_client.is_connected() is False
 

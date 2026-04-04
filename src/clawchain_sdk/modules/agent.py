@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import asyncio
-from typing import Any, Optional
+from typing import Any
 
 from clawchain_sdk.errors import AgentNotFoundError, InvalidArgumentError
 from clawchain_sdk.types.agent import (
@@ -201,9 +201,7 @@ class AgentModule:
             "register() is available in Phase 2 (write API). Use clawchain-sdk >= 0.2.0"
         )
 
-    async def update(
-        self, agent_id: AgentId, params: UpdateAgentParams, signer: object
-    ) -> None:
+    async def update(self, agent_id: AgentId, params: UpdateAgentParams, signer: object) -> None:
         """Update agent metadata. Phase 2 — raises NotImplementedError."""
         raise NotImplementedError(
             "update() is available in Phase 2 (write API). Use clawchain-sdk >= 0.2.0"

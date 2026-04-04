@@ -41,7 +41,7 @@ class TestValidateSS58:
 
     def test_valid_length_range(self) -> None:
         # Should not raise for addresses of valid length
-        addr_35 = "5" + "G" * 34  # 35 chars
+        _ = "5" + "G" * 34  # 35 chars - test length check
         # This might fail on char check but not length check
         # Just verify length check works
         with pytest.raises(InvalidArgumentError):

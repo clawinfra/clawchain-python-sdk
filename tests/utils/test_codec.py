@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-import pytest
-
 from clawchain_sdk.utils.codec import (
     _to_dict,
     decode_agent_info,

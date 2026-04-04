@@ -20,40 +20,40 @@ from clawchain_sdk.modules.agent import AgentModule
 from clawchain_sdk.modules.quota import QuotaModule
 from clawchain_sdk.modules.reputation import ReputationModule
 from clawchain_sdk.modules.token import TokenModule
+from clawchain_sdk.types import *  # noqa: F403
 from clawchain_sdk.utils.address import (
     format_token_amount,
     normalise_h256,
     validate_h256,
     validate_ss58,
 )
-from clawchain_sdk.types import *  # noqa: F401,F403
 
 __version__ = "1.0.0"
 
 __all__ = [
-    "ClawChainClient",
-    "ConnectOptions",
     "AgentModule",
-    "ReputationModule",
-    "QuotaModule",
-    "TokenModule",
+    "AgentNotFoundError",
+    "ChainMismatchError",
+    "ClawChainClient",
     "ClawChainError",
     "ClawConnectionError",
-    "ChainMismatchError",
-    "AgentNotFoundError",
-    "InsufficientQuotaError",
-    "InsufficientBalanceError",
-    "MarketError",
-    "TransactionError",
     "ClawTimeoutError",
-    "NotFoundError",
+    "ConnectOptions",
+    "InsufficientBalanceError",
+    "InsufficientQuotaError",
     "InvalidArgumentError",
+    "MarketError",
+    "NotFoundError",
+    "QuotaModule",
+    "ReputationModule",
+    "TokenModule",
+    "TransactionError",
+    "__version__",
+    "connect",
     "format_token_amount",
     "normalise_h256",
-    "validate_ss58",
     "validate_h256",
-    "connect",
-    "__version__",
+    "validate_ss58",
 ]
 
 

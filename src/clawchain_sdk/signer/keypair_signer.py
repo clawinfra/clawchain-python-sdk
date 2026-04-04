@@ -5,7 +5,6 @@ from __future__ import annotations
 import hashlib
 import os
 import struct
-from typing import Optional
 
 from clawchain_sdk.errors import InvalidArgumentError
 
@@ -73,9 +72,7 @@ class KeypairSigner:
             InvalidArgumentError: if seed is not 32 bytes.
         """
         if len(seed) != 32:
-            raise InvalidArgumentError(
-                f"Seed must be exactly 32 bytes, got {len(seed)}"
-            )
+            raise InvalidArgumentError(f"Seed must be exactly 32 bytes, got {len(seed)}")
         self._seed = seed
 
         if _HAS_SR25519:
@@ -87,7 +84,7 @@ class KeypairSigner:
             self._public_key_bytes = self._fallback.public_key()
 
     @classmethod
-    def from_mnemonic(cls, mnemonic: str) -> "KeypairSigner":
+    def from_mnemonic(cls, mnemonic: str) -> KeypairSigner:
         """
         Create a signer from a BIP39 mnemonic phrase.
 
@@ -102,11 +99,10 @@ class KeypairSigner:
 
         try:
             # Try to use substrate-interface's mnemonic handling
-            from substrateinterface.utils.ss58 import ss58_encode  # type: ignore[import]
             from bip_utils import Bip39MnemonicValidator  # type: ignore[import]
 
             if not Bip39MnemonicValidator().IsValid(mnemonic):
-                raise InvalidArgumentError(f"Invalid BIP39 mnemonic")
+                raise InvalidArgumentError("Invalid BIP39 mnemonic")
         except ImportError:
             pass  # validation skipped if dependencies not available
 
@@ -126,7 +122,7 @@ class KeypairSigner:
             raise InvalidArgumentError(f"Failed to derive seed from mnemonic: {e}") from e
 
     @classmethod
-    def generate(cls) -> "KeypairSigner":
+    def generate(cls) -> KeypairSigner:
         """Generate a new random keypair."""
         seed = os.urandom(32)
         return cls(seed)

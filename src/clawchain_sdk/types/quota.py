@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Literal, Optional
+from typing import Literal
 
 from pydantic import BaseModel, ConfigDict
 
@@ -60,6 +60,6 @@ class QuotaHistoryOpts(BaseModel):
 
     limit: int = 20
     offset: int = 0
-    cursor: Optional[str] = None
-    from_block: Optional[int] = None
-    to_block: Optional[int] = None
+    cursor: str | None = None
+    from_block: int | None = None
+    to_block: int | None = None

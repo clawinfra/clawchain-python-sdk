@@ -9,8 +9,6 @@ from clawchain_sdk.testing import (
     MOCK_AGENT_ID,
     MOCK_AGENT_ID_2,
     MOCK_OWNER_ADDRESS,
-    mock_agent,
-    mock_agent_list,
     create_mock_client,
 )
 from clawchain_sdk.testing.mock_client import MockClawChainClient
@@ -30,9 +28,7 @@ class TestGetOwnerAgents:
         assert MOCK_AGENT_ID in ids
         assert MOCK_AGENT_ID_2 in ids
 
-    async def test_returns_empty_for_unknown_owner(
-        self, mock_client: MockClawChainClient
-    ) -> None:
+    async def test_returns_empty_for_unknown_owner(self, mock_client: MockClawChainClient) -> None:
         ids = await mock_client.agent.get_owner_agents(UNKNOWN_OWNER)
         assert ids == []
 
@@ -53,9 +49,7 @@ class TestGetAgent:
         assert info.status == "Active"
         assert "text" in info.capabilities
 
-    async def test_returns_none_for_unknown(
-        self, mock_client: MockClawChainClient
-    ) -> None:
+    async def test_returns_none_for_unknown(self, mock_client: MockClawChainClient) -> None:
         info = await mock_client.agent.get_agent(UNKNOWN_AGENT_ID)
         assert info is None
 
@@ -72,16 +66,12 @@ class TestGetAgent:
 class TestRequireAgent:
     """Tests for AgentModule.require_agent."""
 
-    async def test_returns_agent_when_found(
-        self, mock_client: MockClawChainClient
-    ) -> None:
+    async def test_returns_agent_when_found(self, mock_client: MockClawChainClient) -> None:
         info = await mock_client.agent.require_agent(MOCK_AGENT_ID)
         assert isinstance(info, AgentInfo)
         assert info.id == MOCK_AGENT_ID
 
-    async def test_raises_when_not_found(
-        self, mock_client: MockClawChainClient
-    ) -> None:
+    async def test_raises_when_not_found(self, mock_client: MockClawChainClient) -> None:
         with pytest.raises(AgentNotFoundError) as exc_info:
             await mock_client.agent.require_agent(UNKNOWN_AGENT_ID)
         assert exc_info.value.agent_id == UNKNOWN_AGENT_ID
@@ -113,9 +103,7 @@ class TestListAgentsByOwner:
         with pytest.raises(InvalidArgumentError):
             await mock_client.agent.list_agents_by_owner("")
 
-    async def test_unknown_owner_returns_empty(
-        self, mock_client: MockClawChainClient
-    ) -> None:
+    async def test_unknown_owner_returns_empty(self, mock_client: MockClawChainClient) -> None:
         result = await mock_client.agent.list_agents_by_owner(UNKNOWN_OWNER)
         assert result.total == 0
         assert result.items == []
@@ -130,9 +118,7 @@ class TestResolveDid:
         assert info is not None
         assert info.id == MOCK_AGENT_ID
 
-    async def test_returns_none_for_unknown_did(
-        self, mock_client: MockClawChainClient
-    ) -> None:
+    async def test_returns_none_for_unknown_did(self, mock_client: MockClawChainClient) -> None:
         info = await mock_client.agent.resolve_did("did:clawchain:unknown")
         assert info is None
 

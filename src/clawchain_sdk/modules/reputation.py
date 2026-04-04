@@ -7,7 +7,7 @@ from typing import Any
 
 from clawchain_sdk.errors import InvalidArgumentError
 from clawchain_sdk.types.agent import AgentId
-from clawchain_sdk.types.common import PagedResult, PaginationOpts
+from clawchain_sdk.types.common import PagedResult
 from clawchain_sdk.types.reputation import (
     HistoryOpts,
     ReputationEvent,

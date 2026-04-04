@@ -2,11 +2,12 @@
 
 from __future__ import annotations
 
-import logging
-
-import pytest
-
-from clawchain_sdk.utils.logger import Logger, _ConsoleLogger, _NoopLogger, console_logger, noop_logger
+from clawchain_sdk.utils.logger import (
+    Logger,
+    _ConsoleLogger,
+    console_logger,
+    noop_logger,
+)
 
 
 class TestNoopLogger:
@@ -62,16 +63,25 @@ class TestLoggerProtocol:
 
     def test_custom_class_matches_protocol(self) -> None:
         class MyLogger:
-            def debug(self, msg: str, meta=None) -> None: pass
-            def info(self, msg: str, meta=None) -> None: pass
-            def warn(self, msg: str, meta=None) -> None: pass
-            def error(self, msg: str, meta=None) -> None: pass
+            def debug(self, msg: str, meta=None) -> None:
+                pass
+
+            def info(self, msg: str, meta=None) -> None:
+                pass
+
+            def warn(self, msg: str, meta=None) -> None:
+                pass
+
+            def error(self, msg: str, meta=None) -> None:
+                pass
 
         assert isinstance(MyLogger(), Logger)
 
     def test_incomplete_class_does_not_match_protocol(self) -> None:
         class IncompleteLogger:
-            def debug(self, msg: str) -> None: pass
+            def debug(self, msg: str) -> None:
+                pass
+
             # Missing info, warn, error
 
         # Protocol check is structural — incomplete is still ok at runtime

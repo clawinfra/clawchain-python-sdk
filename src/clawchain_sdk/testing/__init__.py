@@ -14,11 +14,11 @@ from clawchain_sdk.testing.fixtures import (
 from clawchain_sdk.testing.mock_client import MockClawChainClient, create_mock_client
 
 __all__ = [
-    "create_mock_client",
-    "MockClawChainClient",
     "MOCK_AGENT_ID",
     "MOCK_AGENT_ID_2",
     "MOCK_OWNER_ADDRESS",
+    "MockClawChainClient",
+    "create_mock_client",
     "mock_agent",
     "mock_agent_list",
     "mock_quota",

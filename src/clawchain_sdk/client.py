@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import asyncio
 from dataclasses import dataclass, field
-from typing import Any, Optional
+from typing import Any
 
 from clawchain_sdk.errors import ConnectionError as ClawConnectionError
 from clawchain_sdk.errors import TimeoutError as ClawTimeoutError
@@ -46,7 +46,7 @@ class ClawChainClient:
         self.token = TokenModule(substrate, self._logger)
 
     @classmethod
-    async def connect(cls, opts: ConnectOptions) -> "ClawChainClient":  # pragma: no cover
+    async def connect(cls, opts: ConnectOptions) -> ClawChainClient:  # pragma: no cover
         """
         Connect to a ClawChain node.
 
@@ -163,7 +163,7 @@ class ClawChainClient:
         """Escape hatch: access raw substrate-interface instance."""
         return self._substrate
 
-    async def __aenter__(self) -> "ClawChainClient":
+    async def __aenter__(self) -> ClawChainClient:
         """Support async context manager."""
         return self
 

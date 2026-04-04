@@ -7,7 +7,7 @@ import pytest
 from clawchain_sdk.errors import InvalidArgumentError
 from clawchain_sdk.testing import MOCK_OWNER_ADDRESS, create_mock_client
 from clawchain_sdk.testing.mock_client import MockClawChainClient
-from clawchain_sdk.types.token import TokenBalance, TokenMetadata, TransferOpts
+from clawchain_sdk.types.token import TokenBalance, TokenMetadata
 
 UNKNOWN_ADDRESS = "5FHneW46xGXgs5mUiveU4sbTyGBzmstUspZC92UhjJM694ty"
 ADDR_2 = "5DAAnrj7VHTznn2AWBemMuyBwZWs6FNFjdyVXUeYum3PTXFy"
@@ -60,9 +60,7 @@ class TestGetBalance:
 class TestGetBalances:
     """Tests for TokenModule.get_balances."""
 
-    async def test_returns_dict_of_balances(
-        self, mock_client: MockClawChainClient
-    ) -> None:
+    async def test_returns_dict_of_balances(self, mock_client: MockClawChainClient) -> None:
         addresses = [MOCK_OWNER_ADDRESS, UNKNOWN_ADDRESS]
         result = await mock_client.token.get_balances(addresses)
         assert MOCK_OWNER_ADDRESS in result
@@ -70,9 +68,7 @@ class TestGetBalances:
         assert result[MOCK_OWNER_ADDRESS].free == 100 * 10**18
         assert result[UNKNOWN_ADDRESS].free == 0
 
-    async def test_empty_list_returns_empty_dict(
-        self, mock_client: MockClawChainClient
-    ) -> None:
+    async def test_empty_list_returns_empty_dict(self, mock_client: MockClawChainClient) -> None:
         result = await mock_client.token.get_balances([])
         assert result == {}
 
@@ -140,10 +136,6 @@ class TestPhase2Stubs:
         with pytest.raises(NotImplementedError):
             await mock_client.token.transfer(UNKNOWN_ADDRESS, 100, object())
 
-    async def test_transfer_with_note_raises(
-        self, mock_client: MockClawChainClient
-    ) -> None:
+    async def test_transfer_with_note_raises(self, mock_client: MockClawChainClient) -> None:
         with pytest.raises(NotImplementedError):
-            await mock_client.token.transfer_with_note(
-                UNKNOWN_ADDRESS, 100, "memo", object()
-            )
+            await mock_client.token.transfer_with_note(UNKNOWN_ADDRESS, 100, "memo", object())

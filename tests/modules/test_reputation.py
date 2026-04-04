@@ -20,9 +20,7 @@ UNKNOWN_ACCOUNT = "5FHneW46xGXgs5mUiveU4sbTyGBzmstUspZC92UhjJM694ty"
 class TestGetReputation:
     """Tests for ReputationModule.get_reputation."""
 
-    async def test_returns_reputation_info(
-        self, mock_client: MockClawChainClient
-    ) -> None:
+    async def test_returns_reputation_info(self, mock_client: MockClawChainClient) -> None:
         rep = await mock_client.reputation.get_reputation(MOCK_OWNER_ADDRESS)
         assert rep is not None
         assert isinstance(rep, ReputationInfo)
@@ -32,15 +30,11 @@ class TestGetReputation:
         assert rep.negative_count == 3
         assert rep.total_interactions == 45
 
-    async def test_returns_none_for_unknown(
-        self, mock_client: MockClawChainClient
-    ) -> None:
+    async def test_returns_none_for_unknown(self, mock_client: MockClawChainClient) -> None:
         rep = await mock_client.reputation.get_reputation(UNKNOWN_ACCOUNT)
         assert rep is None
 
-    async def test_empty_account_id_raises(
-        self, mock_client: MockClawChainClient
-    ) -> None:
+    async def test_empty_account_id_raises(self, mock_client: MockClawChainClient) -> None:
         with pytest.raises(InvalidArgumentError):
             await mock_client.reputation.get_reputation("")
 
@@ -48,23 +42,17 @@ class TestGetReputation:
 class TestGetAgentReputation:
     """Tests for ReputationModule.get_agent_reputation."""
 
-    async def test_returns_reputation_via_owner(
-        self, mock_client: MockClawChainClient
-    ) -> None:
+    async def test_returns_reputation_via_owner(self, mock_client: MockClawChainClient) -> None:
         # Agent's owner has reputation, should return it
         rep = await mock_client.reputation.get_agent_reputation(MOCK_AGENT_ID)
         assert rep is not None
         assert rep.score == 8500
 
-    async def test_empty_agent_id_raises(
-        self, mock_client: MockClawChainClient
-    ) -> None:
+    async def test_empty_agent_id_raises(self, mock_client: MockClawChainClient) -> None:
         with pytest.raises(InvalidArgumentError):
             await mock_client.reputation.get_agent_reputation("")
 
-    async def test_unknown_agent_returns_none(
-        self, mock_client: MockClawChainClient
-    ) -> None:
+    async def test_unknown_agent_returns_none(self, mock_client: MockClawChainClient) -> None:
         rep = await mock_client.reputation.get_agent_reputation("0x" + "00" * 32)
         assert rep is None
 

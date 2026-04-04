@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-from typing import Optional
-
 from pydantic import BaseModel, ConfigDict
 
 
@@ -24,8 +22,8 @@ class TransferOpts(BaseModel):
 
     model_config = ConfigDict(frozen=True)
 
-    tip: Optional[int] = None
-    nonce: Optional[int] = None
+    tip: int | None = None
+    nonce: int | None = None
 
 
 class TokenMetadata(BaseModel):

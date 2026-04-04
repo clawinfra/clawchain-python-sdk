@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-import os
-
 import pytest
 
 from clawchain_sdk.errors import InvalidArgumentError
@@ -62,7 +60,7 @@ class TestKeypairSignerAddress:
         assert len(signer.address) > 0
 
     def test_consistent_address(self) -> None:
-        seed = b"\xAB" * 32
+        seed = b"\xab" * 32
         signer1 = KeypairSigner(seed)
         signer2 = KeypairSigner(seed)
         assert signer1.address == signer2.address
@@ -124,7 +122,10 @@ class TestKeypairSignerFromMnemonic:
     """Tests for from_mnemonic() class method."""
 
     def test_valid_mnemonic(self) -> None:
-        mnemonic = "abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about"
+        mnemonic = (
+            "abandon abandon abandon abandon abandon abandon"
+            " abandon abandon abandon abandon abandon about"
+        )
         signer = KeypairSigner.from_mnemonic(mnemonic)
         assert signer is not None
         assert signer.signer_type == "keypair"

@@ -5,7 +5,7 @@ from __future__ import annotations
 import pytest
 
 from clawchain_sdk.errors import InvalidArgumentError
-from clawchain_sdk.testing import MOCK_OWNER_ADDRESS, create_mock_client
+from clawchain_sdk.testing import MOCK_OWNER_ADDRESS
 from clawchain_sdk.testing.mock_client import MockClawChainClient
 from clawchain_sdk.types.quota import GasEstimate, QuotaInfo
 
@@ -24,15 +24,11 @@ class TestGetQuota:
         assert quota.limit == 5_000_000
         assert quota.tier == "Standard"
 
-    async def test_returns_none_for_unknown(
-        self, mock_client: MockClawChainClient
-    ) -> None:
+    async def test_returns_none_for_unknown(self, mock_client: MockClawChainClient) -> None:
         quota = await mock_client.quota.get_quota(UNKNOWN_ACCOUNT)
         assert quota is None
 
-    async def test_empty_account_id_raises(
-        self, mock_client: MockClawChainClient
-    ) -> None:
+    async def test_empty_account_id_raises(self, mock_client: MockClawChainClient) -> None:
         with pytest.raises(InvalidArgumentError):
             await mock_client.quota.get_quota("")
 
@@ -40,15 +36,11 @@ class TestGetQuota:
 class TestHasQuota:
     """Tests for QuotaModule.has_quota."""
 
-    async def test_returns_true_when_sufficient(
-        self, mock_client: MockClawChainClient
-    ) -> None:
+    async def test_returns_true_when_sufficient(self, mock_client: MockClawChainClient) -> None:
         result = await mock_client.quota.has_quota(MOCK_OWNER_ADDRESS, 500_000)
         assert result is True
 
-    async def test_returns_false_when_insufficient(
-        self, mock_client: MockClawChainClient
-    ) -> None:
+    async def test_returns_false_when_insufficient(self, mock_client: MockClawChainClient) -> None:
         result = await mock_client.quota.has_quota(MOCK_OWNER_ADDRESS, 2_000_000)
         assert result is False
 
@@ -66,9 +58,7 @@ class TestHasQuota:
         with pytest.raises(InvalidArgumentError):
             await mock_client.quota.has_quota(MOCK_OWNER_ADDRESS, -1)
 
-    async def test_exact_remaining_returns_true(
-        self, mock_client: MockClawChainClient
-    ) -> None:
+    async def test_exact_remaining_returns_true(self, mock_client: MockClawChainClient) -> None:
         result = await mock_client.quota.has_quota(MOCK_OWNER_ADDRESS, 1_000_000)
         assert result is True
 

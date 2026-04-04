@@ -4,8 +4,9 @@ from __future__ import annotations
 
 import asyncio
 import time
+from collections.abc import Awaitable, Callable
 from dataclasses import dataclass
-from typing import Awaitable, Callable, TypeVar
+from typing import TypeVar
 
 from clawchain_sdk.errors import TimeoutError
 
@@ -50,10 +51,13 @@ async def retry(
         except Exception as e:
             last_error = e
             if attempt < opts.max_attempts:
-                delay = min(
-                    opts.base_delay_ms * (2 ** (attempt - 1)),
-                    opts.max_delay_ms,
-                ) / 1000
+                delay = (
+                    min(
+                        opts.base_delay_ms * (2 ** (attempt - 1)),
+                        opts.max_delay_ms,
+                    )
+                    / 1000
+                )
                 await asyncio.sleep(delay)
 
     raise last_error  # type: ignore[misc]
