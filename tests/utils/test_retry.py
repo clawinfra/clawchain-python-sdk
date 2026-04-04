@@ -135,8 +135,16 @@ class TestRetry:
             start_time += 100  # Each call advances by 100s
             return val
 
+        import importlib
+        import sys
+
+        importlib.import_module("clawchain_sdk.utils.retry")
         with (
-            patch("clawchain_sdk.utils.retry.time.monotonic", side_effect=fake_monotonic),
+            patch.object(
+                sys.modules["clawchain_sdk.utils.retry"].time,  # type: ignore[union-attr]
+                "monotonic",
+                side_effect=fake_monotonic,
+            ),
             patch("asyncio.sleep", new_callable=AsyncMock),
             pytest.raises(ClawTimeoutError),
         ):
