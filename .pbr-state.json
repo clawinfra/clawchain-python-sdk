@@ -1,0 +1,51 @@
+{
+  "version": 2,
+  "task": "Build a Python SDK for ClawChain with full API parity to the TypeScript SDK (clawchain-sdk@1.0.0). Port: client, modules (agent, did, quota, reputation, token), signer (keypair, delegate, external), tx builder, types, utils. Use websocket-client for WS, sr25519 for signing, SCALE codec. Publish-ready to PyPI as clawchain-sdk. 90%+ test coverage. Include examples for LangChain and standalone usage.",
+  "workspace": "/tmp/clawchain-python-sdk",
+  "created_at": "2026-04-03T23:53:06.397028+00:00",
+  "current_phase": "plan",
+  "config": {
+    "models": {
+      "plan": "anthropic/claude-opus-4-6",
+      "build": "anthropic/claude-sonnet-4-6",
+      "review": "anthropic/claude-sonnet-4-6"
+    },
+    "timeout": 600,
+    "retries": 1
+  },
+  "phases": {
+    "plan": {
+      "name": "plan",
+      "status": "running",
+      "started_at": "2026-04-03T23:53:06.397436+00:00",
+      "completed_at": null,
+      "duration_seconds": null,
+      "artifacts": [],
+      "attempt": 1,
+      "error": null
+    },
+    "build": {
+      "name": "build",
+      "status": "pending",
+      "started_at": null,
+      "completed_at": null,
+      "duration_seconds": null,
+      "artifacts": [],
+      "attempt": 0,
+      "error": null
+    },
+    "review": {
+      "name": "review",
+      "status": "pending",
+      "started_at": null,
+      "completed_at": null,
+      "duration_seconds": null,
+      "artifacts": [],
+      "attempt": 0,
+      "error": null
+    }
+  },
+  "iteration": 1,
+  "max_iterations": 2,
+  "review_verdict": null
+}
