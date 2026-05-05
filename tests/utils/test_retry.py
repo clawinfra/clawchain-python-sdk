@@ -136,12 +136,12 @@ class TestRetry:
             return val
 
         import importlib
-        import sys
 
-        importlib.import_module("clawchain_sdk.utils.retry")
+        retry_mod = importlib.import_module("clawchain_sdk.utils.retry")
+
         with (
             patch.object(
-                sys.modules["clawchain_sdk.utils.retry"].time,  # type: ignore[union-attr]
+                retry_mod.time,
                 "monotonic",
                 side_effect=fake_monotonic,
             ),
