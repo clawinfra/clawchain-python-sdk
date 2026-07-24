@@ -44,16 +44,21 @@ def format_token_amount(amount: int, decimals: int = 18) -> str:
     Format an integer token amount with decimals for display.
 
     Args:
-        amount: Token amount in smallest units.
+        amount: Token amount in smallest units (may be negative).
         decimals: Number of decimal places (default 18 for CLW).
 
     Returns:
         Human-readable string representation.
     """
+    # Handle the sign separately: Python floor division rounds toward negative
+    # infinity, which would corrupt the whole/remainder split for negatives
+    # (e.g. -1.5 CLW would render as "-2.5" rather than "-1.5").
+    sign = "-" if amount < 0 else ""
+    magnitude = abs(amount)
     divisor = 10**decimals
-    whole = amount // divisor
-    remainder = amount % divisor
+    whole = magnitude // divisor
+    remainder = magnitude % divisor
     if remainder == 0:
-        return str(whole)
+        return f"{sign}{whole}"
     remainder_str = str(remainder).zfill(decimals).rstrip("0")
-    return f"{whole}.{remainder_str}"
+    return f"{sign}{whole}.{remainder_str}"

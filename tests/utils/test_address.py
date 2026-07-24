@@ -139,3 +139,13 @@ class TestFormatTokenAmount:
         result = format_token_amount(1_100_000_000_000_000_000)  # 1.1 CLW
         assert result == "1.1"
         assert not result.endswith("0")
+
+    def test_negative_whole_number(self) -> None:
+        assert format_token_amount(-1 * 10**18) == "-1"
+
+    def test_negative_fractional(self) -> None:
+        # Floor division would corrupt this to "-2.5" without sign handling.
+        assert format_token_amount(-1_500_000_000_000_000_000) == "-1.5"
+
+    def test_negative_small_amount(self) -> None:
+        assert format_token_amount(-(10**12)) == "-0.000001"
