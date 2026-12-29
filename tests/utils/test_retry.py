@@ -117,6 +117,25 @@ class TestRetry:
         for delay in sleep_calls:
             assert delay <= 5.0
 
+    async def test_backoff_cannot_exceed_remaining_timeout(self) -> None:
+        async def operation() -> None:
+            clock.monotonic.return_value = 0.75
+            raise ValueError("transient")
+
+        async def advance(seconds: float) -> None:
+            clock.monotonic.return_value += seconds
+
+        with (
+            patch("clawchain_sdk.utils.retry.time") as clock,
+            patch("asyncio.sleep", new_callable=AsyncMock) as sleep,
+            pytest.raises(ClawTimeoutError),
+        ):
+            clock.monotonic.return_value = 0.0
+            sleep.side_effect = advance
+            await retry(operation, RetryOptions(timeout_ms=1000, base_delay_ms=500))
+
+        sleep.assert_awaited_once_with(0.25)
+
     async def test_timeout_raises_clawchain_timeout(self) -> None:
         calls = 0
 

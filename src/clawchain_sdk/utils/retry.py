@@ -58,6 +58,8 @@ async def retry(
                     )
                     / 1000
                 )
+                if deadline is not None:
+                    delay = min(delay, max(0.0, deadline - time.monotonic()))
                 await asyncio.sleep(delay)
 
     raise last_error  # type: ignore[misc]
